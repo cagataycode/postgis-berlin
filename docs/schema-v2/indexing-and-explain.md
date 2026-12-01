@@ -20,7 +20,7 @@ Warm execution time (second run) from `EXPLAIN (ANALYZE, BUFFERS)`. Each experim
 
 | # | Question | Result | Decision |
 | --- | --- | --- | --- |
-| 1 | Street trees in a bbox: [partitioned vs flat](explain/01-partition-pruning.md) | partitioned + kind filter **16.6 ms**; partitioned without the filter 36.0 ms; one flat table 79.2 ms | Keep the partitions. |
+| 1 | Street trees in a bbox: [partitioned vs flat](explain/01-partition-pruning.md) | partitioned + kind filter **16.6 ms**; partitioned without the filter 36.0 ms; one flat table (GiST on `geom` + btree on `kind_code`) 79.2 ms. A partial or composite GiST on the flat table was not tested and would likely come close. | Keep the partitions. |
 | 2 | [Composite GiST `(kind_code, geom)` vs plain GiST](explain/02-composite-gist.md) on `amenity_points_other` | 1.1–2.5 ms either way; composite index is 2x larger (1,048 vs 536 kB) | Keep the plain GiST. |
 | 3 | [Tag lookup: `(tag_id, point_id)` index](explain/03-tag-junction-index.md) | rare tag 0.1 ms vs 5.7 ms without; common tag (2,074 Kitas) 16.2 vs 21.7 ms | Keep the extra index. |
 | 4 | [`attrs @>`: GIN vs sequential scan](explain/04-gin-attrs.md) | operator lookup 1.1 vs 22.1 ms; genus lookup on 435k street trees **5.5 vs 389.6 ms** | Keep GIN, see cost in 6. |

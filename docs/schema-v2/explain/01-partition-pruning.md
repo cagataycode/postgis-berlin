@@ -88,3 +88,5 @@ One big GiST holds all 976k points; the kind filter is applied after the index p
 | A. partitioned, kind filter | 16.6 |
 | B. partitioned, no kind filter | 36.0 |
 | C. non-partitioned copy, kind filter | 79.2 |
+
+The flat copy has GiST on `geom` and a btree on `kind_code`. Its time comes from the `BitmapAnd` with the kind index, which matches 435k rows; case B avoids that by using only the spatial indexes. A partial GiST (`WHERE kind_code = 'street_tree'`) or a composite `(kind_code, geom)` GiST on the flat table was not measured. See [design-decisions.md, D8](../design-decisions.md#d8--list-partitioning-of-amenity_points-by-kind).

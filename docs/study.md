@@ -67,7 +67,7 @@ Each entry (D1 to D12) has a decision, the alternatives we rejected, evidence, a
 - **D1:** why two tables instead of fifteen
 - **D3:** why a junction table, and not a text column, an array, or key/value rows
 - **D5:** why tree, Kita and charger facts live in separate 1:1 tables
-- **D8:** why `amenity_points` is partitioned by kind (16.6 ms against 79.2 ms on one flat table)
+- **D8:** why `amenity_points` is partitioned by kind (16.6 ms against 79.2 ms on a flat table with plain indexes; a partial index on the flat table was not tested)
 
 **Check yourself:** for each of the four, say the decision, one rejected alternative and one number.
 

@@ -90,7 +90,7 @@ Phases, acceptance criteria and evidence: [module-requirements/implementation-pl
 | --- | --- |
 | L1 schema design, normalization | [ERD](schema-v2/erd.md), [normalization.md](schema-v2/normalization.md): 1NF violations in the raw WFS (`'A/B'` lists) fixed via M:N; operator and species 3NF extraction |
 | L1 SQL | analyses in `backend/sql/`: joins, aggregates, KNN |
-| L1 indexing + optimization | [indexing-and-explain.md](schema-v2/indexing-and-explain.md): partition pruning 16.6 vs 79.2 ms, KNN 0.7 vs 2,029 ms, GIN 5.5 vs 390 ms |
+| L1 indexing + optimization | [indexing-and-explain.md](schema-v2/indexing-and-explain.md): partition pruning 16.6 vs 79.2 ms (flat table with plain indexes), KNN 0.7 vs 2,029 ms, GIN 5.5 vs 390 ms |
 | L1 ACID / transactions | per-layer import transactions, rollback demo ([acid-and-transactions.md](schema-v2/acid-and-transactions.md)) |
 | L1 scaling | bbox + zoom gate, feature caps, materialized views; why "all trees" does not scale |
 | L1 ORM / access modules | SQLAlchemy models (association object, 1:1 details) next to hand-written SQL files, with the rule for each ([design-decisions.md](schema-v2/design-decisions.md)) |
