@@ -72,7 +72,7 @@ Editable version: [docs/erd.excalidraw](docs/erd.excalidraw). Details: [ERD with
 | Question | Result |
 | --- | --- |
 | Nearest neighbour: KNN `<->` vs sorting by distance | **0.7 ms** vs 2,029 ms |
-| Street trees in a map window: partitioned vs flat table | **16.6 ms** vs 79.2 ms |
+| Street trees in a map window: partitioned vs a flat table with a plain spatial index and a kind index | **16.6 ms** vs 79.2 ms |
 | Genus lookup on 435k trees: GIN index vs sequential scan | **5.5 ms** vs 389.6 ms |
 | Tree statistics per borough: materialized view vs live query | **0.1 ms** vs ~11 s |
 

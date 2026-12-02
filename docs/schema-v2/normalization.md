@@ -41,7 +41,8 @@ Features store foreign keys only, never copied operator, species or district nam
 | --- | --- |
 | `amenity_point_tag.kind_code` / `category_code` repeat facts of the point and the tag | Composite FKs make the database verify them on every insert. They cannot drift, so no update anomaly is possible. |
 | `amenity_*.geom_family` is a constant per table | Needed as the second half of the FK to `amenity_kind (code, geom_family)` (D2). |
-| `district_id` on features (D9) | Derived by `ST_Within` at import: a cached spatial join for fast borough filters. Re-derived on every import. A `neighborhood_id` next to it would add a transitive dependency, so there is none. |
+| `district_id` on features (D9) | Derived by a spatial join at import: a cached result for fast borough filters. Re-derived on every import. A `neighborhood_id` next to it would add a transitive dependency, so there is none. |
+| `catalog_id` on features | Today every kind comes from exactly one source dataset, so `kind_code → catalog_id` holds and the column is a transitive dependency; it could live on `amenity_kind`. We keep it per feature because provenance belongs to the row, and it stays correct if a kind is ever fed by a second source (for example trees from another export). The importer always writes the same value per kind, so it cannot drift in practice, but no constraint enforces that. |
 
 ## vs live schema
 
